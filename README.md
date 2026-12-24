@@ -24,7 +24,7 @@
 
 1. **Especifico** — requerimientos, arquitectura, plan por fases y ADR antes de escribir código (*spec-driven development*).
 2. **Gobierno a la IA** — la IA implementa sobre esas especificaciones; yo reviso, corrijo y decido qué entra.
-3. **Entrego y observo** — Docker Compose con paridad entre entornos, CI/CD y observabilidad con Langfuse.
+3. **Entrego y observo** — Docker Compose con paridad entre entornos, CI/CD con vuelta atrás automática y observabilidad con Prometheus, Grafana y Langfuse.
 
 ---
 
@@ -59,6 +59,11 @@ App de música para Android con un **núcleo de lógica en TypeScript puro** y u
 App de Android **sin servidor** que lee los avisos de transacciones de Davivienda y BCR desde Gmail y los registra en el teléfono. Tiene un mes que empieza el día que te pagan, sobres de gasto contra lo esperado a hoy, respaldo, exportación a CSV y actualizaciones dentro de la app. La contraseña del correo se guarda cifrada con Tink y nunca sale del teléfono.
 
 `Kotlin` `Jetpack Compose` `Room` `Tink` `Gmail`
+
+#### 🛰️ Plataforma — Un servidor, cinco productos
+Infraestructura compartida en **Oracle Cloud** donde viven mis productos: una base PostgreSQL por producto, un solo túnel de Cloudflare, **copias de seguridad cifradas cada hora**, métricas con **Prometheus** y tableros en **Grafana**, y despliegues por GitHub Actions con vuelta atrás automática si falla la comprobación de salud. Cada producto se da de alta con un script.
+
+`Docker Compose` `PostgreSQL` `Prometheus` `Grafana` `Cloudflare Tunnel` `Tailscale` `GitHub Actions` `Oracle Cloud`
 
 <sub>Los repositorios son privados, por ser de trabajo en equipo o de uso personal. Con gusto muestro el código o una demo en una entrevista.</sub>
 
