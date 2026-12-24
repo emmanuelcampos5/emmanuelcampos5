@@ -24,7 +24,7 @@
 
 1. **Especifico** — requerimientos, arquitectura, plan por fases y ADR antes de escribir código (*spec-driven development*).
 2. **Gobierno a la IA** — la IA implementa sobre esas especificaciones; yo reviso, corrijo y decido qué entra.
-3. **Entrego y observo** — Docker Compose con paridad entre entornos, CI/CD con vuelta atrás automática y observabilidad con Prometheus, Grafana y Langfuse.
+3. **Entrego y observo** — despliego con pruebas y vuelta atrás automática si algo falla, y reviso cómo se comporta en producción.
 
 ---
 
@@ -51,7 +51,7 @@ API REST en .NET 10 y web en React que trabajan sobre **los mismos datos de DB2 
 `C#` `.NET 10` `ASP.NET Core` `Dapper` `ODBC` `DB2 for i` `RPG IV Free` `SQLRPGLE` `DSPF` `React` `TypeScript` `Docker`
 
 #### 🎧 AuroraBeat — Música personal para Android
-App de música para Android con un **núcleo de lógica en TypeScript puro** y una interfaz en React, empaquetados con Capacitor y un reproductor nativo. Tiene biblioteca, cola, sincronización entre dispositivos con una API de cuentas, letras y descargas para escuchar sin conexión. Cada funcionalidad se especificó antes de programarla con Spec Kit. Fases 1 a 4 probadas en mi teléfono; la versión de escritorio sigue pendiente.
+App de música para Android con un **núcleo de lógica en TypeScript puro** y una interfaz en React, empaquetados con Capacitor y un reproductor nativo. Tiene biblioteca, cola, sincronización entre dispositivos con una API de cuentas, letras y descargas para escuchar sin conexión. La app se actualiza sin Play Store, desde mi propio servidor. Cada funcionalidad se especificó antes de programarla con Spec Kit. Fases 1 a 4 probadas en mi teléfono; la versión de escritorio sigue pendiente.
 
 `TypeScript` `React 19` `Capacitor` `Android` `Media3` `Fastify` `PostgreSQL` `Vitest` `Spec-Driven Development`
 
@@ -61,9 +61,9 @@ App de Android **sin servidor** que lee los avisos de transacciones de Daviviend
 `Kotlin` `Jetpack Compose` `Room` `Tink` `Gmail`
 
 #### 🛰️ Plataforma — Un servidor, cinco productos
-Infraestructura compartida en **Oracle Cloud** donde viven mis productos: una base PostgreSQL por producto, un solo túnel de Cloudflare, **copias de seguridad cifradas cada hora**, métricas con **Prometheus** y tableros en **Grafana**, y despliegues por GitHub Actions con vuelta atrás automática si falla la comprobación de salud. Cada producto se da de alta con un script.
+Infraestructura compartida en **Oracle Cloud** (ARM64, todo en contenedores) donde viven mis productos: un PostgreSQL con una base y un rol por producto, un solo túnel de Cloudflare como única entrada pública, **copias de seguridad cifradas cada hora** y métricas con **Prometheus** y tableros en **Grafana** accesibles solo por Tailscale. Los despliegues salen de GitHub Actions con imágenes de etiqueta fija; el CI entra por SSH sin acceso a Docker y un script del servidor vuelve atrás si falla la comprobación de salud.
 
-`Docker Compose` `PostgreSQL` `Prometheus` `Grafana` `Cloudflare Tunnel` `Tailscale` `GitHub Actions` `Oracle Cloud`
+`Docker Compose` `PostgreSQL` `Prometheus` `Grafana` `Uptime Kuma` `Cloudflare Tunnel` `Tailscale` `GitHub Actions` `Oracle Cloud`
 
 <sub>Los repositorios son privados, por ser de trabajo en equipo o de uso personal. Con gusto muestro el código o una demo en una entrevista.</sub>
 
